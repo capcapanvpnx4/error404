@@ -571,7 +571,7 @@ SSL_SETUP() {
     /root/.acme.sh/acme.sh --set-default-ca --server letsencrypt
 
     # Proses issue SSL
-    /root/.acme.sh/acme.sh --issue -d "$domain" --standalone -k ec-384
+    /root/.acme.sh/acme.sh --issue -d "$domain" --standalone -k ec-256 --force
     if [[ $? -ne 0 ]]; then
         print_error "Gagal mendapatkan sertifikat SSL dari Let's Encrypt"
         return 1
